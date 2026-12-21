@@ -26,7 +26,7 @@ the definition of each network is spread over four places, and the third network
 | piece of a network | where it lives today | problem |
 |---|---|---|
 | burial sources (snapshot pins) | `bostrom/snapshot/manifest.json`, `space-pussy/snapshot/manifest.json` | right place — the seed of this project |
-| derivation policy (denoms carried, pools dissolved, passports, legacy owners, particles re-addressed, the u64 filter, pussy supply, TOCYB) | `cybernode/specs/chain.md` §4.2, `cybernode/specs/genesis.md` | per-network policy written into the stack's spec |
+| derivation policy (tokens carried, pools dissolved, passports, legacy owners, particles re-addressed, the u64 filter, pussy supply, TOCYB) | `cybernode/specs/chain.md` §4.2, `cybernode/specs/genesis.md` | per-network policy written into the stack's spec |
 | starting parameters — genesis time, bits, subsidy, checkpoint key and sunset | the `p` frame, computed by `soft3 genesis build`; times written in chain.md §4.3 and genesis.md | per-network values inside a generic pipeline and a spec |
 | consensus values — block time, half-life, finality, reorg limit, checkpoint interval, budgets | `cybernode/rs/src/chain/params.rs`, global constants | one set for every network; a second network with other values needs a code change |
 | defaults per network — ports, endpoints | `match chain { "pussy" => …, "bostrom" => … }` in `cybernode/rs/src/cli.rs` | the binary knows networks by name |
@@ -57,20 +57,20 @@ one layout for all three:
 
 | section | what |
 |---|---|
-| identity | name, hrp, native denom and token ids, genesis time |
+| identity | name, hrp, the native token and token ids, genesis time |
 | rule sets | the activation table (chain §7.1): which rule set from which height, and for each the transaction kinds it admits |
 | consensus | block time, half-life, finality depth, reorg limit, checkpoint interval, key and sunset, budgets, subsidy policy — values that today are global constants become per network, bounded by what the rule set allows |
 | authorization | which signature schemes the network admits and until when: NSIG1 (secp256k1) for pussy and bostrom until their balances are claimed; hash-only for cyber from genesis ([[proven-present]] §2.9) |
 | proof | the block-proof profile and its activation ([[proven-present]] §2.8, S4) |
 
-`distribution.toml` and `graph.toml` are rules, not code: "carry every denom as its own token", "dissolve LP positions at halt reserves", "secp256k1 key → `neuron_of`, otherwise `legacy_owner(hrp, id)`", "one passport link per nickname", "re-address a CID as `hemera(bytes)` or the black hole `hemera(cid_string)`". the vocabulary of rules is cybernode's (§3.3); which rules a network applies, with which values, is the network's.
+`distribution.toml` and `graph.toml` are rules, not code: "carry every token under its own name", "dissolve LP positions at halt reserves", "secp256k1 key → `neuron_of`, otherwise `legacy_owner(hrp, id)`", "one passport link per nickname", "re-address a CID as `hemera(bytes)` or the black hole `hemera(cid_string)`". the vocabulary of rules is cybernode's (§3.3); which rules a network applies, with which values, is the network's.
 
 the three, filled in:
 
 | | pussy (`space-pussy`) | bostrom (`bostrom`) | cyber (`true-cyber`) |
 |---|---|---|---|
 | sources | space-pussy burial, halt 19,940,993 | bostrom burial, halt 25,120,712 | the proven states of pussy and bostrom (claims), no burial |
-| distribution | every denom carried; S0 = bank supply at halt | every denom carried; passport contract balance dormant under `legacy_owner` | CYB minted only by claims; nothing distributed at genesis except what the network.toml names |
+| distribution | every token carried; S0 = bank supply at halt | every token carried; passport contract balance dormant under `legacy_owner` | CYB minted only by claims; nothing distributed at genesis except what the network.toml names |
 | starting graph | pussy's cyberlinks | bostrom's 2,949,732 cyberlinks + 47,837 passport links | open (§6.1) |
 | contracts | none in rule set 1; balances move into contracts later | none in rule set 1; balances move into contracts later | the CYB coin and the claim program — a claim proves, against pussy's or bostrom's proven state, the lock or burn that names a CYB neuron |
 | authorization | NSIG1 until claimed | NSIG1 until claimed | hash-only, no ECDSA anywhere |
