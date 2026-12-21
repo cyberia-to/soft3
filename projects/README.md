@@ -1,16 +1,21 @@
 ---
-title: soft3 proposals
-tags: cyber, soft3, proposal
+title: soft3 projects
+tags: cyber, soft3, project
 crystal-type: process
 crystal-domain: cyber
-alias: proposals, soft3 proposals
+alias: projects, soft3 projects
 ---
-# proposals
+# projects
 
-architecture changes that cross repositories are written here before they are built. a proposal fixes the picture, the moves, the acceptance criteria and the order; it closes on the **last merge**, not the first — all tests green in every repository it touches. the page then changes status and stays as the record.
+there are no proposals, only projects (the owner, 2026-11-16; this folder was `proposals/` until that day). a page's `status:` says what it is: `proposed` — a draft, a decision still open, not yet a project of the state; `accepted` — a project: the apparatus collects it into [[cyberia/projects|cyberia's priority list]], and the owner orders it there; `executed` — delivered, the date beside it; `rejected` or `superseded` — history. the page is the project's declaration.
 
-| proposal | status | date | one line |
+architecture changes that cross repositories are written here before they are built. a project fixes the picture, the moves, the acceptance criteria and the order; it closes on the **last merge**, not the first — all tests green in every repository it touches. the page then changes status and stays as the record.
+
+| project | status | date | one line |
 |---|---|---|---|
+| [receipt](receipt.md) | proposed | 2026-11-16 | the committed step boundary a proof attests: prev · statement · roots · effects · inclusion path; one per subject of a signal, kept by the holder, folded by the light client, verifiable after bodies are pruned |
+| [the assumptions registry](assumptions-registry.md) | proposed | 2026-10-27 | one list of everything the stack assumes, classed, measured, with a response plan; the list is the axiom file of the stack's eidos corpus; eidos replaces lean, and what it lacks is built |
+| [proofs of protocols](protocol-proofs.md) | draft | 2026-10-24 | completeness by `ring` in eidos, IOP soundness as a counting theorem, the argument's assumptions named; zippel as a search engine, never a dependency |
 | [the metabolic oracle](metabolic-oracle.md) | proposed | 2026-10-23 | cap · syntropy · happiness as one compound in consensus; its derivative governs every parameter, its weights are the one vote; moved from cyberia's architecture, the agents cut |
 | [a network is a repository, or a home](network-repos.md) | proposed | 2026-10-17 | true-cyber, bostrom, space-pussy define the shared networks; every name's home is raised from cy; cybernode runs them all |
 | [cybernode](cybernode.md) | executed | 2026-10-27 | rung 7 renamed: soft3 is the stack, cybernode its node and cyberia's instance — the moves of § 9 made 2026-10-27, the compile proof of C2 waits on the hemera 0.4 tier |
@@ -19,7 +24,7 @@ architecture changes that cross repositories are written here before they are bu
 | [privacy, frozen](privacy-frozen.md) | proposed | 2026-10-16 | one shielded pool, one proof per block, hemera the only material |
 | [rooted civilization](rooted-civilization.md) | proposed | 2026-10-13 | the properties the stack still owes, in four phases |
 | [term](term.md) | proposed | 2026-10-13 | programmable rights and provable clearing |
-| [proof-gated chain on goldilocks](goldilocks-parano1d.md) | proposed | 2026-10-13 | what to port from parano1d, and what to skip |
+| [present proves the past](present-proves-the-past.md) | proposed | 2026-10-13 | what to port from parano1d, and what to skip |
 | [steps, blocks, epochs](steps-blocks-epochs.md) | proposed | 2026-10-12 | the consensus clock and the five specs before chain code |
 | [one proof](proof-system-repair.md) | proposed | 2026-10-09 | the repair of zheng: ≤ 64 KB, post-quantum, constant size |
 | [the network in planes](network-planes.md) | proposed | 2026-10-07 | foculus splits into sync, foculus and solong |
@@ -30,4 +35,4 @@ architecture changes that cross repositories are written here before they are bu
 
 statuses: **proposed** — agreed picture, not built · **draft** — still being argued · **executed** — the moves made in every repository, the receipts in § 9 of the page; the last gate (a compile proof, a fleet) still owed · **implemented** — closed by its last merge · **superseded** — overtaken by a later decision, kept as the record.
 
-the ladder these proposals shape is the front page of [soft3.org](https://soft3.org); the boundaries they respect are [[soft3/roadmap/component-boundaries|component boundaries]].
+the ladder these projects shape is the front page of [soft3.org](https://soft3.org); the boundaries they respect are [[soft3/roadmap/component-boundaries|component boundaries]].

@@ -1,9 +1,10 @@
 ---
-tags: cyber, soft3, proposal, cybernode, genesis, network, bostrom, pussy, cyber, plumb, tok, release
+tags: cyber, soft3, project, cybernode, genesis, network, bostrom, pussy, cyber, plumb, tok, release
 crystal-type: process
 crystal-domain: cyber
 alias: network repos, network repositories, a network is a repository, network config, launch configurator, network manifest, home network, home networks, personal network, cy home
 status: proposed
+part of: launch spacepussy
 date: 2026-10-17
 ---
 # a network is a repository, or a home — cybernode takes it as input
@@ -24,11 +25,11 @@ the definition of each network is spread over four places, and the third network
 
 | piece of a network | where it lives today | problem |
 |---|---|---|
-| burial sources (snapshot pins) | `bostrom/snapshot/manifest.json`, `space-pussy/snapshot/manifest.json` | right place — the seed of this proposal |
-| derivation policy (denoms carried, pools dissolved, passports, legacy owners, particles re-addressed, the u64 filter, pussy supply, TOCYB) | `soft3/specs/chain.md` §4.2, `soft3/specs/genesis.md` | per-network policy written into the stack's spec |
+| burial sources (snapshot pins) | `bostrom/snapshot/manifest.json`, `space-pussy/snapshot/manifest.json` | right place — the seed of this project |
+| derivation policy (tokens carried, pools dissolved, passports, legacy owners, particles re-addressed, the u64 filter, pussy supply, TOCYB) | `cybernode/specs/chain.md` §4.2, `cybernode/specs/genesis.md` | per-network policy written into the stack's spec |
 | starting parameters — genesis time, bits, subsidy, checkpoint key and sunset | the `p` frame, computed by `soft3 genesis build`; times written in chain.md §4.3 and genesis.md | per-network values inside a generic pipeline and a spec |
-| consensus values — block time, half-life, finality, reorg limit, checkpoint interval, budgets | `soft3/crate/src/chain/params.rs`, global constants | one set for every network; a second network with other values needs a code change |
-| defaults per network — ports, endpoints | `match chain { "pussy" => …, "bostrom" => … }` in `crate/src/bin/soft3.rs` | the binary knows networks by name |
+| consensus values — block time, half-life, finality, reorg limit, checkpoint interval, budgets | `cybernode/rs/src/chain/params.rs`, global constants | one set for every network; a second network with other values needs a code change |
+| defaults per network — ports, endpoints | `match chain { "pussy" => …, "bostrom" => … }` in `cybernode/rs/src/cli.rs` | the binary knows networks by name |
 | contracts | none: phase-1 chains have native transfers only; plumb (Coin, Card, pay · lock · update · mint · burn) is not declared by any network | the CYB claim and the later move of PUSSY and BOOT into contracts have nowhere to be declared |
 | the cyber network | nowhere. `true-cyber` is a CLI client (`cyber`, crate 0.8); "TOCYB × 666 → CYB belongs to $CYB genesis" (chain.md §4.2) points at a genesis that has no home | the network that matters most is the one without a definition |
 
@@ -56,20 +57,20 @@ one layout for all three:
 
 | section | what |
 |---|---|
-| identity | name, hrp, native denom and token ids, genesis time |
+| identity | name, hrp, the native token and token ids, genesis time |
 | rule sets | the activation table (chain §7.1): which rule set from which height, and for each the transaction kinds it admits |
 | consensus | block time, half-life, finality depth, reorg limit, checkpoint interval, key and sunset, budgets, subsidy policy — values that today are global constants become per network, bounded by what the rule set allows |
 | authorization | which signature schemes the network admits and until when: NSIG1 (secp256k1) for pussy and bostrom until their balances are claimed; hash-only for cyber from genesis ([[proven-present]] §2.9) |
 | proof | the block-proof profile and its activation ([[proven-present]] §2.8, S4) |
 
-`distribution.toml` and `graph.toml` are rules, not code: "carry every denom as its own token", "dissolve LP positions at halt reserves", "secp256k1 key → `neuron_of`, otherwise `legacy_owner(hrp, id)`", "one passport link per nickname", "re-address a CID as `hemera(bytes)` or the black hole `hemera(cid_string)`". the vocabulary of rules is cybernode's (§3.3); which rules a network applies, with which values, is the network's.
+`distribution.toml` and `graph.toml` are rules, not code: "carry every token under its own name", "dissolve LP positions at halt reserves", "secp256k1 key → `neuron_of`, otherwise `legacy_owner(hrp, id)`", "one passport link per nickname", "re-address a CID as `hemera(bytes)` or the black hole `hemera(cid_string)`". the vocabulary of rules is cybernode's (§3.3); which rules a network applies, with which values, is the network's.
 
 the three, filled in:
 
 | | pussy (`space-pussy`) | bostrom (`bostrom`) | cyber (`true-cyber`) |
 |---|---|---|---|
 | sources | space-pussy burial, halt 19,940,993 | bostrom burial, halt 25,120,712 | the proven states of pussy and bostrom (claims), no burial |
-| distribution | every denom carried; S0 = bank supply at halt | every denom carried; passport contract balance dormant under `legacy_owner` | CYB minted only by claims; nothing distributed at genesis except what the network.toml names |
+| distribution | every token carried; S0 = bank supply at halt | every token carried; passport contract balance dormant under `legacy_owner` | CYB minted only by claims; nothing distributed at genesis except what the network.toml names |
 | starting graph | pussy's cyberlinks | bostrom's 2,949,732 cyberlinks + 47,837 passport links | open (§6.1) |
 | contracts | none in rule set 1; balances move into contracts later | none in rule set 1; balances move into contracts later | the CYB coin and the claim program — a claim proves, against pussy's or bostrom's proven state, the lock or burn that names a CYB neuron |
 | authorization | NSIG1 until claimed | NSIG1 until claimed | hash-only, no ECDSA anywhere |
@@ -142,6 +143,21 @@ each phase closes on its last merge with a receipt in `audit/`.
 | **N6 — cyber genesis** | when the proving and the encryption are stable: the cyber genesis built from its repository, locked, shipped | the lock published; two independent builds identical |
 | **N7 — the home** | `cy/home/`: the template in the network layout, the `home` organ's page in cy's anatomy, `cy home init`, `cy home run`, `cy join`; the home's lock linked from the name in a shared network | a home raised from a name on a test network, its blocks proven, its tip verified from the shared network by proof; a second agent joins it |
 
+### where the plan stands, 2026-11-22
+
+the data half is written and waits for the owner; the node reads none of it yet.
+
+| phase | what exists | where |
+|---|---|---|
+| N0 | the standard, `specs/network.md`: layout, schema, vocabulary of rules, the lock, the two acts — raise and join — and the table of what the node still carries as constants | cyberia-to/cybernode#19 |
+| N1, the data | `.PUSSY` (was `space-pussy`) rebuilt as a network repository and given the uniform documents; `.BOOT` (was `bostrom`) rebuilt the same way, its seventy pages of the old chain folded into one page of history. both merged and renamed after their tokens on 2026-11-22 | cyberia-to/.PUSSY#24, cyberia-to/.PUSSY#25, cyberia-to/.BOOT#35 |
+| N4, the data | CYB has a repository of its own, `.CYB`: a draft `network.toml`, a genesis by claims, the site cyb.money. the dot stands for the sigil: the product is $CYB, and `CYB` alone is the name of the browser `cyb` to GitHub | https://github.com/cyberia-to/.CYB |
+| the package | the client `cyber`, crate `true-cyber`, moves into the repository `cyber` with its history; unbuilt, `wip:` | cyberia-to/cyber#162 |
+
+this replaces decision 2 above (the owner, 2026-11-22): `true-cyber` was a historical misunderstanding — the repository `cyber` is the package `true-cyber`; cyber is the network of networks, and CYB is a product of its own with a site of its own. two attempts were closed for that reason: cyberia-to/true-cyber#6 and cyberia-to/cyber#163. the key of the native token in `network.toml` is `token`.
+
+each of the three carries `docs/history.md`, `docs/economics.md` — the running, the proposed and the open kept apart — and `docs/run-a-node.md`. not done: the builder reading the files (N1's acceptance), `network check`, the locks' build receipts (N3), the client's build against today's stack.
+
 timing: N1–N3 touch the genesis of 2026-11-05. their acceptance is byte-identity with today's genesis, so they change no outcome; the target is the candidate of 2026-10-30. if they are not green by then, the genesis ships from today's pipeline and N1–N3 record the same particle in the repositories right after; the owner chooses.
 
 ## 6. open, and who decides
@@ -157,7 +173,8 @@ timing: N1–N3 touch the genesis of 2026-11-05. their acceptance is byte-identi
 
 ## 7. sources
 
-- soft3: `specs/chain.md` §0, §4, §7.1; `specs/genesis.md`; `crate/src/chain/params.rs`; `crate/src/bin/soft3.rs`; `specs/execution-model.md` §1–2; [[cybernode]]; [[proven-present]] §2.9.
+- cybernode (the node, carved out of soft3 on 2026-10-27, [[cybernode]] §3.4 and §3.6): `specs/chain.md` §0, §4, §7.1; `specs/genesis.md`; `rs/src/chain/params.rs`; `rs/src/cli.rs`.
+- soft3: `specs/execution-model.md` §1–2; [[cybernode]]; [[proven-present]] §2.9.
 - `bostrom/snapshot/manifest.json`, `space-pussy/snapshot/manifest.json`; the repositories' trees, read 2026-10-17.
 - true-cyber `README.md` (the `cyber` client, 0.8); plumb `README.md` (tok: Coin, Card, PLUMB).
 - cy `README.md` (sixteen organs), `specs/state.md`, `chroma/name.md`; soft3 `docs/oikos.md` (one name roots one home book).

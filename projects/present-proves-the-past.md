@@ -1,11 +1,13 @@
 ---
-tags: cyber, soft3, proposal, foculus, zheng, nox, bbg, hemera, mining, consensus
+tags: cyber, soft3, project, foculus, zheng, nox, bbg, hemera, mining, consensus
+alias: present proves the past, proof gated chain, goldilocks-parano1d, proof-gated chain on goldilocks
 crystal-type: process
 crystal-domain: cyber
 status: proposed
+part of: launch spacepussy
 date: 2026-10-13
 ---
-# proof-gated chain on goldilocks — what parano1d proves is possible, ported to zheng
+# present proves the past
 
 > parano1d is a production proof-native chain: 393 kLOC, 20 crates, mainnet live since 2026-08-21, every block carrying a recursive validity proof, PoW ordering only. soft3 wants the same *shape* — the present proves the past — on the goldilocks stack ([[zheng]], [[nox]], [[hemera]], [[bbg]]). this page is the comparison and the plan: what to port as design, what to port as code, what to build new, and why the goldilocks version is *smaller* than the binary one, not bigger. it depends on [[steps-blocks-epochs]] for the consensus clock and on [[proof-system-repair]] for the accumulator.
 
@@ -23,7 +25,7 @@ parano1d workspace (v2.0.3, clone 2026-10-13, 533 files / 393,551 LOC / 2,684 te
 | consensus machinery | ASERT DAA, fork choice, fees, emission, retention, mempool, template mechanics — **field-free, ~60–80 kLOC** | foculus: sync/epoch/tickets/fold-mining implemented; **no mempool, no DAA, no block production, no chain sync anywhere** | the entire gap; parano1d is the reference design |
 | state | sparse UTXO vector, Poseidon2b sparse-Merkle root, occupancy-priced growth burn | [[bbg]]: one polynomial per public dimension | ours, plus their growth-fee rule (§3e of [[steps-blocks-epochs]]) |
 | contracts | bounded 16-instruction integer core baked into the fixed relation | [[trident]]/nox: general bounded VM, cost report per program | ours — strictly more, at the price of a general trace |
-| soundness | executable Category-1 certificate, premises named | soundness ledger planned in the repair proposal | build: a `soft3-soundness` equivalent counting hemera/zheng parameters |
+| soundness | executable Category-1 certificate, premises named | soundness ledger planned in the repair project | build: a `soft3-soundness` equivalent counting hemera/zheng parameters |
 | network | libp2p gossipsub + request/response, scoped RPC keys, GUI wallet | foculus sync planes + radio | build, their spec docs are the checklist |
 
 one honest symmetry: parano1d's own FRI soundness beyond unique decoding is *conjectural* (RS capacity conjecture, Johnson ≈ 64 bits) and their docs force every security statement to name its regime. both chains ship named premises; neither is a free lunch.
@@ -41,7 +43,7 @@ the zheng design never pays that tax: each step proves only its own `apply`; the
 ### P0 — the accumulator (hard blocker, already scheduled)
 land ARC (or WARP) in zheng per [[proof-system-repair]]; hemera to audited parameters (2h). nothing else starts before this — it replaces HistoryStep.
 
-### P1 — the chain machine (foculus; new crates, design ported from parano1d)
+### P1 — the chain machine (foculus; new crates, the design ported)
 1. **block-attempt state machine** — §3a of [[steps-blocks-epochs]]; parano1d's `noid_miner/src/miner.rs` phase-ordered loop and refresh triggers (new tip, payout change, invalidation, heartbeat) are the reference.
 2. **mempool** — parano1d's `noid_mempool` design: proof-verified admission, cached authorization reuse, fee floor; against cybergraph intents instead of UTXO spends.
 3. **DAA** — port `noid_chain/src/consensus/difficulty.rs` (ASERT, 1,021 LOC, integer-only, field-free; Apache-2.0, attribution header) with the proving-latency pricing of §3b.
@@ -56,7 +58,7 @@ hemera-grinding PoW over a frozen template schedule (parano1d's 16-field POWHDR 
 libp2p gossipsub + request/response following their protocol string/header-first/gossipsub layout; scoped bearer keys (mining key → template+submit only) per their 986-line rpc spec; node orchestration last.
 
 ### P4 — the soundness ledger
-a `soft3-soundness` crate in the image of `noid_soundness`: an executable certificate importing production constants (hemera profile, ARC geometry, query counts, DAA parameters) and printing the resource ledger. the repair proposal's ledger becomes runnable.
+a `soft3-soundness` crate in the image of `noid_soundness`: an executable certificate importing production constants (hemera profile, ARC geometry, query counts, DAA parameters) and printing the resource ledger. the repair project's ledger becomes runnable.
 
 ## 4. effort, stated against evidence
 

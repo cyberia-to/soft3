@@ -278,7 +278,7 @@ role = "stack"
 aggregate = 7
 phase = "1"
 state = "live"
-note = "the stack: the aggregate of rungs 1–7 and its facade crate (the owner, 2026-11-16); no rung of its own, no facet; rung 7 is cybernode (proposals/cybernode.md)"
+note = "the stack: the aggregate of rungs 1–7 and its facade crate (the owner, 2026-11-16); no rung of its own, no facet; rung 7 is cybernode (projects/cybernode.md)"
 
 [[component]]
 name = "cybernode"
@@ -290,7 +290,7 @@ layer = 7
 role = "network"
 phase = "1"
 state = "live"
-note = "the node: chain kernel, genesis, wallet, network; carved out of soft3 2026-10-27 (soft3/proposals/cybernode.md)"
+note = "the node: chain kernel, genesis, wallet, network; carved out of soft3 2026-10-27 (soft3/projects/cybernode.md)"
 
 [[component]]
 name = "signal"
@@ -451,19 +451,31 @@ state = "live"
 [[component]]
 name = "cyber"
 kind = "network"
-repo = "true-cyber"
+repo = "cyber"
 verb = "root"
 facet = "play"
 layer = 9
 role = "superintelligence"
-note = "true-cyber is the product's own repo (the `cyber` binary); the cyber repo holds the protocol pages and the launch tracker"
+note = "the cyber repo is the protocol pages, the launch tracker and the package true-cyber (the `cyber` binary, cyberia-to/cyber#162); the repository true-cyber was a historical misunderstanding (the owner, 2026-11-22)"
 phase = "3"
 state = "spec — the protocol pages and the tracker; $CYB after the canary"
 
 [[component]]
+name = "$CYB"
+kind = "network"
+repo = ".CYB"
+verb = "root"
+facet = "play"
+layer = 9
+part_of = "cyber"
+note = "the repository of a token carries its name with a dot for the sigil: .CYB, .BOOT, .PUSSY (the owner, 2026-11-22)"
+phase = "3"
+state = "a draft: the network's definition, a genesis by claims, the site cyb.money"
+
+[[component]]
 name = "bostrom"
 kind = "network"
-repo = "bostrom"
+repo = ".BOOT"
 verb = "root"
 facet = "play"
 layer = 9
@@ -474,7 +486,7 @@ state = "reborn 2026-11-05"
 [[component]]
 name = "pussy"
 kind = "network"
-repo = "space-pussy"
+repo = ".PUSSY"
 verb = "root"
 facet = "play"
 layer = 9
@@ -893,7 +905,7 @@ layer = 7
 part_of = "cybernode"
 phase = "1"
 state = "proposed"
-note = "the data plane of foculus — ordering, availability, local merge, history trust; soft3/proposals/network-planes"
+note = "the data plane of foculus — ordering, availability, local merge, history trust; soft3/projects/network-planes"
 
 [[component]]
 name = "solong"
@@ -905,4 +917,4 @@ layer = 7
 part_of = "cybernode"
 phase = "1"
 state = "proposed"
-note = "the incentive plane of foculus — tickets, fold-mining, Shapley settlement; named after Shapley's So Long Sucker; soft3/proposals/network-planes"
+note = "the incentive plane of foculus — tickets, fold-mining, Shapley settlement; named after Shapley's So Long Sucker; soft3/projects/network-planes"

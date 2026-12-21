@@ -82,7 +82,7 @@ the four runtimes in work — [[soft3/nox|nox]] · [[glia]] · [[wysm]] · [[ker
 
 ## critical, and out of scope
 
-seven questions no component roadmap owned. [[soft3/proposals/rooted-civilization]] takes them as its phase A and B — they stay critical; they are no longer unowned. each one is ignorable today and existential at the first real scale.
+seven questions no component roadmap owned. [[soft3/projects/rooted-civilization]] takes them as its phase A and B — they stay critical; they are no longer unowned. each one is ignorable today and existential at the first real scale.
 
 1. **the economics of writing.** φ* ranks particles, but who may write, and at what cost? lytics prices a signal at 0.042 s of PoW — one app's local answer. an open cybergraph with free writes drowns in spam on day one. [[tok]] is published; a live economy, and the bridge from the [[bostrom]] snapshot to it, is nowhere.
 2. **key lifecycle.** [[mudra]] derives and claims; nothing recovers, rotates, or revokes. a lost seed is a lost neuron forever, and one person on two devices is formally two neurons. for a state whose citizens are keys, identity loss is not a bug — it is a constitutional crisis without a constitution.
@@ -98,7 +98,7 @@ seven questions no component roadmap owned. [[soft3/proposals/rooted-civilizatio
 |-----|------|--------|
 | [js/](js/) | JavaScript/TypeScript SDK (current Bostrom chain) | active |
 | [schema/](schema/) | canonical wire format definitions | draft |
-| [cli/](cli/) | `soft3` stack facade [0.11.0](https://crates.io/crates/soft3) over the node `cybernode` 0.1.0 (github.com/cyberia-to/cybernode) · `cyber` product face — true-cyber [0.7.0](https://crates.io/crates/true-cyber) | published |
+| [cli/](cli/) | `soft3` stack facade 0.11.0 in tree, [0.10.0](https://crates.io/crates/soft3) on crates.io, over the node `cybernode` 0.1.0 (github.com/cyberia-to/cybernode) · `cyber` product face — true-cyber [0.7.0](https://crates.io/crates/true-cyber) | published |
 | [mcp/](mcp/) | MCP server — cybergraph tools for AI assistants | scaffold |
 | [py/](py/) | Python SDK | scaffold |
 

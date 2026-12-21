@@ -1,7 +1,7 @@
 ---
 title: the metabolic oracle
-tags: cyber, soft3, tru, proposal, economy
-crystal-type: proposal
+tags: cyber, soft3, tru, project, economy
+crystal-type: project
 crystal-domain: cyber
 alias: metabolic oracle, metabolism, M(t), vital signs
 status: proposed
@@ -11,7 +11,7 @@ date: 2026-10-23
 
 **status:** proposed · **date:** 2026-10-23 · **owner's call:** "this mechanism — without the agents — belongs in the core of cyber, not in cyberia's architecture."
 
-cyberia's [[cyberia/architecture|architecture]] carried a mechanism that answers one question for a whole network: *is it alive?* It was written for cyberia's 147 agents. The mechanism does not depend on agents; it depends on three numbers the chain already has or can have. This proposal moves it into the core: the measure becomes a consensus object of the root chain, its weights the one vote the protocol cannot avoid, and its derivative the governor of every parameter the protocol is allowed to retune. The agents, where they exist, become its users.
+cyberia's [[cyberia/architecture|architecture]] carried a mechanism that answers one question for a whole network: *is it alive?* It was written for cyberia's 147 agents. The mechanism does not depend on agents; it depends on three numbers the chain already has or can have. This project moves it into the core: the measure becomes a consensus object of the root chain, its weights the one vote the protocol cannot avoid, and its derivative the governor of every parameter the protocol is allowed to retune. The agents, where they exist, become its users.
 
 ## 1. the picture
 
@@ -20,7 +20,7 @@ Three vital signs, one compound, one derivative.
 | signal | measures | source in the core | exists |
 |---|---|---|---|
 | $\text{cap}(t)$ | external validation | circulating supply × price; price = the stake-weighted median of privately committed reports, aggregate public, individual private (§3) | not before a market |
-| $J(t)$ | internal order | [[syntropy]] $D_{\mathrm{KL}}(\phi^* \,\|\, u)$, emitted by [[focusing]] every epoch — already in consensus with the [[soft3/specs/chain-economy|focus economy]] | yes, genesis |
+| $J(t)$ | internal order | [[syntropy]] $D_{\mathrm{KL}}(\phi^* \,\|\, u)$, emitted by [[focusing]] every epoch — already in consensus with the [[cybernode/specs/chain-economy|focus economy]] | yes, genesis |
 | $H(t)$ | subjective wellbeing | [[happiness]]: stake-weighted aggregate of private $h_\nu \in [0,100]$, committed in [[bbg]], aggregated under a [[zheng]] proof | with the privacy rule set |
 
 $$M(t) = \text{cap}(t)^{w_c}\cdot J(t)^{w_s}\cdot H(t)^{w_h}, \qquad w_c + w_s + w_h = 1,\quad w \ge 0$$
@@ -41,7 +41,7 @@ The weights $(w_c, w_s, w_h)$ are the only normative choice the system cannot ma
 
 ### 3.1 the signs as epoch records
 
-The epoch record of [[soft3/specs/chain-economy|chain-economy]] §2 gains a `metabolic` block, computed at the boundary by every node like the focus graph:
+The epoch record of [[cybernode/specs/chain-economy|chain-economy]] §2 gains a `metabolic` block, computed at the boundary by every node like the focus graph:
 
 ```
 metabolic(E) = { J: u64 (bits, fixed-point), H: u64 | none, cap: u128 | none, M: u128, dM: i128, w: (w_c, w_s, w_h) in bps }
@@ -56,9 +56,9 @@ A sign that is `none` contributes nothing and its weight is renormalised over th
 
 ### 3.2 reports: the same regime as everything private
 
-`h_ν` and `price_ν` are reports, not transactions of value. They live as commitment cards in bbg under the privacy rule set ([[soft3/proposals/privacy-frozen|privacy, frozen]]): the individual value is never revealed, the aggregate is certified by one proof per epoch, and the report's weight is the reporter's active stake — a fresh sybil carries nothing. A report is edited whenever the reporter wants; the boundary reads the standing value.
+`h_ν` and `price_ν` are reports, not transactions of value. They live as commitment cards in bbg under the privacy rule set ([[soft3/projects/privacy-frozen|privacy, frozen]]): the individual value is never revealed, the aggregate is certified by one proof per epoch, and the report's weight is the reporter's active stake — a fresh sybil carries nothing. A report is edited whenever the reporter wants; the boundary reads the standing value.
 
-Honesty of the price report rests on the same two legs the happiness page gives: it is private (no performed price), and it is stake-weighted (a lie costs the liar's own weight in a number that governs the liar's own economy). It is not "ungameable": a stake majority can lie about the price as it can about anything. cyberia's line "cannot be gamed internally" was true of an external market read by agents; inside consensus the honest statement is *costly to game, by the same stake that secures the chain*. The proposal says so rather than inheriting the claim.
+Honesty of the price report rests on the same two legs the happiness page gives: it is private (no performed price), and it is stake-weighted (a lie costs the liar's own weight in a number that governs the liar's own economy). It is not "ungameable": a stake majority can lie about the price as it can about anything. cyberia's line "cannot be gamed internally" was true of an external market read by agents; inside consensus the honest statement is *costly to game, by the same stake that secures the chain*. The project says so rather than inheriting the claim.
 
 ### 3.3 the one vote
 
@@ -81,7 +81,7 @@ What $\dot M$ does **not** do: it never scales an individual's reward, never min
 
 ## 4. acceptance
 
-- conformance vectors in `soft3/specs/chain-conformance.md`: `M` over ten synthetic epochs with every sign present, with `H = none`, with `cap = none`; the genesis degenerate case `M = J`; a weights vote that passes, one that fails quorum, one that names a weight on an absent sign;
+- conformance vectors in `cybernode/specs/chain-conformance.md`: `M` over ten synthetic epochs with every sign present, with `H = none`, with `cap = none`; the genesis degenerate case `M = J`; a weights vote that passes, one that fails quorum, one that names a weight on an absent sign;
 - the monotonicity property as a test: raising one sign while lowering another by the same factor never raises $M$ beyond the weight ratio — gaming one sign costs on the others;
 - a parametrization experiment that reverts on negative $\dot M$ after `K` epochs, bit-exact on two nodes;
 - the happiness and price aggregates verify under the privacy rule set's proof, and their absence forces their weights to zero.
@@ -101,4 +101,4 @@ What $\dot M$ does **not** do: it never scales an individual's reward, never min
 - "the agents set the weights through explicit consensus": the weights are a stake vote of the chain's own participants, the agents vote like any neuron with active stake;
 - "cannot be gamed internally": replaced by what is true inside consensus (§3.2).
 
-related: [[tru/specs/rewards|rewards]] · [[soft3/specs/chain-economy|chain-economy]] · [[happiness]] · [[syntropy]] · [[soft3/proposals/privacy-frozen|privacy, frozen]] · [[cyberia/architecture|cyberia's architecture]] (the origin)
+related: [[tru/specs/rewards|rewards]] · [[cybernode/specs/chain-economy|chain-economy]] · [[happiness]] · [[syntropy]] · [[soft3/projects/privacy-frozen|privacy, frozen]] · [[cyberia/architecture|cyberia's architecture]] (the origin)

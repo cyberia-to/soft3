@@ -1,6 +1,6 @@
 ---
 title: rooted civilization
-tags: cyber, soft3, proposal, stack, civilization, lytics, vault, tok, foculus, mudra
+tags: cyber, soft3, project, stack, civilization, lytics, vault, tok, foculus, mudra
 crystal-type: process
 crystal-domain: cyber
 status: proposed
@@ -11,7 +11,7 @@ alias: rooted civilization, civilizational software, stack upgrade, what where w
 
 > soft3.org sells a machine: collective, private, provable computing, thirty features, seven verbs. the market it actually enters is **rooted civilizational software** — the institutions a civilization can stand on when the cloud, the state and the vendor are gone. that market does not buy sumcheck. it buys identity that survives a death, a unit of account, a record a phone can check, a clock everyone shares, an upgrade that does not split the tribe, and boring operations. this page fixes the picture, names what the stack already holds at the same weight as the wall, brings the seven "critical and out of scope" questions of [[soft3/status]] into scope, and schedules the upgrade: **what, where, when.** it closes on the last merge, not the first.
 
-the ladder these moves respect is the front of [soft3.org](https://soft3.org). the seats they land in are [[soft3/status|the registry]] and [[stack-completeness]]. they do not reopen [[proof-system-repair]], [[term]], [[goldilocks-parano1d]], or [[steps-blocks-epochs]] — those are the machine. this is the constitution the machine still lacks.
+the ladder these moves respect is the front of [soft3.org](https://soft3.org). the seats they land in are [[soft3/status|the registry]] and [[stack-completeness]]. they do not reopen [[proof-system-repair]], [[term]], [[present proves the past]], or [[steps-blocks-epochs]] — those are the machine. this is the constitution the machine still lacks.
 
 ## 1. the picture
 
@@ -92,7 +92,7 @@ acceptance for this section is a shop-window change, not new crates: these ten a
 
 ## 5. forgotten — now in scope
 
-[[soft3/status]] listed seven questions no roadmap owned. this proposal owns them. they stay critical. they stop being out of scope.
+[[soft3/status]] listed seven questions no roadmap owned. this project owns them. they stay critical. they stop being out of scope.
 
 | # | question | what | where | when |
 |---|---|---|---|---|
@@ -141,7 +141,7 @@ four phases. each phase is a last-merge: the tests of every repository it names 
 
 **what.** the shop window matches the stack. the ten of §4 sit at the same rank as the thirty, or the thirty are recut to include them. `/layers/` drops the 2 KB line. every number on the site already tagged measured/target stays that way.
 
-**where.** `soft3/site/` (`index.html`, `layers/index.html`); this proposal; a pointer from [[soft3/status]] § critical.
+**where.** `soft3/site/` (`index.html`, `layers/index.html`); this project; a pointer from [[soft3/status]] § critical.
 
 **when.** this merge. no runtime.
 
@@ -215,7 +215,7 @@ the network may not take real value until a person can lose a phone and remain a
 - a second implementation verifies the same conformance snapshot
 - a graph fragment renders as a deed
 
-## 7. order against the other proposals
+## 7. order against the other projects
 
 ```text
 now     phase 0 visor
@@ -223,7 +223,7 @@ now     phase 0 visor
         ├─[[proof-system-repair]] ──────────── (machine: the proof)
         ├─[[steps-blocks-epochs]] ──────────── (machine: the clock)
         ├─[[term]] ─────────────────────────── (machine: rights)
-        ├─[[goldilocks-parano1d]] ──────────── (machine: the chain port)
+        ├─[[present proves the past]] ──────────── (machine: the chain port)
         │
 A       person: vault · tok · storage market · health · cyb entrance
         │         (shares tok with term; does not wait for 64 KB)
@@ -235,7 +235,7 @@ C       world: joule · iron plurality · bridges · compaction · second node �
               (needs B's fork rule and a frozen proof format)
 ```
 
-phase 0 is documentation. A is the first runtime this proposal owes. B and C are not a licence to grow new repos for their own sake: every row in §5 names a seat that already exists, except the optional `bridge` seat in C, which starts as optica + a money/identity adapter, not as a blank organisation.
+phase 0 is documentation. A is the first runtime this project owes. B and C are not a licence to grow new repos for their own sake: every row in §5 names a seat that already exists, except the optional `bridge` seat in C, which starts as optica + a money/identity adapter, not as a blank organisation.
 
 ## 8. what this page does not do
 
