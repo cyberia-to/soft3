@@ -32,3 +32,24 @@ checkouts: `~/cyber/soft3/.worktrees/tier-0.4/<repo>`, branch `feat/hemera-0.4-t
 ## state
 
 2026-12-21: base built and tested locally — hemera 326 tests, nox 295, lens 199, mudra 47 (80 with prove), zheng 327 of 328 with one review figure re-pinned to rate 1/16; the second wave building.
+
+2026-12-22: the set is open as eleven pull requests landing together:
+- hemera#28, nox#47, lens#43, zheng#82, mudra#33;
+- bbg#55, rune#10, plumb#25 (tok), tru#63, trident#134;
+- trident#135, which repairs trident master's own red `cargo test`: a stack overflow in `tests/imported_generics.rs`.
+
+The combine reviewed the set, and the findings were closed:
+- nox and lens state their release-train content;
+- `cyber-lens-core` goes to 0.2.0, and `Opening::TensorMerkle` is appended so the serde indices hold;
+- hemera's 0.4.0 entry takes the default-branch fixes;
+- mudra, nox and lens CI check their siblings out at the default branches.
+
+Per-repository CI stays red until the set lands, because a single repository cannot hold the set. The combine's set build is the gate before the merge. CI on master is the check after it.
+
+Out of the set, as follow-ups that predate this change:
+- joy: zheng's `StateEvidence` API;
+- foculus: bbg 0.3 `CheckpointProof` against `Accumulator`;
+- cybergraph, vault, true-cyber and soft3: cybergraph has no `local-storage` feature;
+- trisha: honeycrisp `tip5_hash_pair`;
+- files over 500 lines in hemera and lens;
+- lens: the WHIR schedule in f64, and a GPU CI job.
