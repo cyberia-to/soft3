@@ -46,10 +46,23 @@ The combine reviewed the set, and the findings were closed:
 
 Per-repository CI stays red until the set lands, because a single repository cannot hold the set. The combine's set build is the gate before the merge. CI on master is the check after it.
 
+2026-12-23: the set landed, steps 1 and 2 of the wave.
+- Merged in order: trident#135, hemera#28, nox#47, lens#43, zheng#82, mudra#33, bbg#55, rune#10, tru#63, trident#134. plumb#25 was already merged. mudra#34 locks `cyber-lens-binius` 0.2.0 on mudra master.
+- Masters checked after the merge:
+  - CI green on hemera main 75550a7, nox e8eb273, lens a93e0d1, mudra d093344 and tru f7b6c82.
+  - A stand of every default branch on galapot: zheng 45c7257, 517 passed and 0 failed with legacy, serde and test-hooks. trident 820, rune 234 and bbg 140 passed.
+- Before the merge, zheng's shipped chain proved profile 6 end to end on galapot: final proof 62,945 B, final level 7,003 s on 16 threads (`zheng/audit/wrap-frontier-hemera-0.4-2026-10-26.md`).
+- The wide hemera node jet left zheng#82 and is zheng#83, retargeted to master.
+- The combine's set build never passed, so it was not the gate. zheng's `cargo test --workspace` in debug on build-host is cut at the 45-minute test budget, after every test it reached had passed. A superseded build is not cancelled on build-host, and it held the single builder. The gate was the same commands run on galapot. Both defects of the combine are follow-ups in apparatus.
+
+Open: step 3. The soft3 phase-1 pins go to the merged revisions, and the conformance snapshots and genesis values are re-blessed.
+
 Out of the set, as follow-ups that predate this change:
 - joy: zheng's `StateEvidence` API;
 - foculus: bbg 0.3 `CheckpointProof` against `Accumulator`;
 - cybergraph, vault, true-cyber and soft3: cybergraph has no `local-storage` feature;
 - trisha: honeycrisp `tip5_hash_pair`;
 - files over 500 lines in hemera and lens;
-- lens: the WHIR schedule in f64, and a GPU CI job.
+- lens: a GPU CI job, and its CI's `HEMERA_REF` pinned to 75550a7 (the f64 WHIR schedule became fixed point in lens#43);
+- zheng: `ccs/mod.rs` and `recursion/ivc.rs` split under 500 lines; the "measured under hemera 0.3.1" notes of `docs/explanation/performance.md` and `zheng-vs-starks.md` narrowed to the rows they still cover;
+- apparatus: the combine cancels a superseded build on build-host; zheng's test gate fits its budget.
