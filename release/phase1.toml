@@ -11,6 +11,18 @@
 phase = 1
 updated = "2026-11-02"
 
+# cybernode is pinned off its default branch, and the engine reads default
+# branches only: `train_sources.resolve` captures origin's HEAD symref, so for
+# cybernode it captures `main` (8ab2266, 2026-11-18) and sets pin_matches false
+# — phase1-pins is red for cybernode, and `materialize` fetches that same main
+# HEAD, not this rev. Main does not carry the node this landing needs: it has
+# neither `rs/tests/pussy_identity.rs` (the test stack-pussy-identity runs) nor
+# the `[profile.release.package.cybernode]` overflow-checks of decision D14,
+# both of which f1065eb carries. Until cybernode's own `release/phase1` lands on
+# its main and this pin is moved there by a bump PR, only a rehearsal reaches
+# the pinned node, through the sibling override of G2
+# (`--override cybernode=f1065ebbcedace0d1efb82e51eb4ba8b4c99b26d`), which
+# `snapshot` refuses with cut=true. A cut therefore waits on that landing.
 [[sibling]]
 name = "cybernode"
 repo = "cyberia-to/cybernode"

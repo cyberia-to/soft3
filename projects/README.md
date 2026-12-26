@@ -13,6 +13,9 @@ architecture changes that cross repositories are written here before they are bu
 
 | project | status | date | one line |
 |---|---|---|---|
+| [complete rewards](complete-rewards.md) | proposed | 2026-11-22 | a stake on a link earns and loses by the whole law of rewards on the public pussy chain, and the loop closes: what an epoch learns changes what the next epoch weighs; the parent project of [[activation]] and [[the hybrid economy at genesis]] |
+| [the hybrid economy](hybrid-economy-at-genesis.md) | proposed | 2026-11-22 | an epoch's budget is a security floor derived from what an attack costs plus the fees, split between work and active stake by the allocation curve, with the floor, the exponent and the burn share moving by feedback — in place of a fixed subsidy with a hard cap |
+| [activation — repair the valence](activation.md) | proposed | 2026-11-21 | a staked cyberlink must say both which side its author stands on and what its author expects of the crowd, else the truth serum has nothing to measure and the chain pays agreement as if it were knowledge |
 | [receipt](receipt.md) | proposed | 2026-11-16 | the committed step boundary a proof attests: prev · statement · roots · effects · inclusion path; one per subject of a signal, kept by the holder, folded by the light client, verifiable after bodies are pruned |
 | [the assumptions registry](assumptions-registry.md) | proposed | 2026-10-27 | one list of everything the stack assumes, classed, measured, with a response plan; the list is the axiom file of the stack's eidos corpus; eidos replaces lean, and what it lacks is built |
 | [proofs of protocols](protocol-proofs.md) | draft | 2026-10-24 | completeness by `ring` in eidos, IOP soundness as a counting theorem, the argument's assumptions named; zippel as a search engine, never a dependency |

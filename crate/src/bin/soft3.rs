@@ -22,9 +22,26 @@ enum Route {
     Unknown(String),
 }
 
+/// The verb is the first argument that is neither a flag nor a flag's value.
+/// `--network <name>` and `-n <name>` take their value, exactly as cybernode's own
+/// `extract_network_flags` does, so `soft3 -n pussy status` carries `status`, not `pussy`.
+fn verb_of(args: &[String]) -> Option<&str> {
+    let mut index = 0;
+    while let Some(arg) = args.get(index) {
+        if arg == "--network" || arg == "-n" {
+            index += 2;
+        } else if arg.starts_with('-') {
+            index += 1;
+        } else {
+            return Some(arg);
+        }
+    }
+    None
+}
+
 fn route(args: &[String]) -> Route {
     let network = args.iter().any(|a| a == "--network" || a == "-n");
-    match args.iter().find(|a| !a.starts_with('-')).map(|s| s.as_str()) {
+    match verb_of(args) {
         Some("version") => Route::Version,
         Some("manifesto") => Route::Manifesto,
         Some(verb) if FORWARDED.contains(&verb) || network => Route::Forward(verb.to_string()),
@@ -56,6 +73,9 @@ fn main() {
         }
         Route::Forward(verb) => {
             eprintln!("note: `soft3 {verb}` is `cybernode {verb}` since soft3 0.11; this forwarding goes away in 0.12");
+            // `run` returns `()` and ends the process itself on every failure path
+            // (cybernode `rs/src/cli.rs`: a failed probe exits 1, an unknown verb 2), so
+            // there is no status for the facade to forward and no exit 0 to leak.
             cybernode::cli::run(args);
         }
         Route::Help => print_help(),
@@ -85,8 +105,12 @@ mod tests {
 
     #[test]
     fn a_network_flag_before_the_verb_still_forwards() {
-        assert!(matches!(route(&argv(&["--network", "pussy", "status"])), Route::Forward(_)));
-        assert!(matches!(route(&argv(&["-n", "pussy", "node"])), Route::Forward(_)));
+        // the flag's value is the network, never the verb: the note must name the verb
+        assert_eq!(route(&argv(&["--network", "pussy", "status"])), Route::Forward("status".to_string()));
+        assert_eq!(route(&argv(&["-n", "pussy", "node"])), Route::Forward("node".to_string()));
+        assert_eq!(route(&argv(&["-n", "pussy", "--json", "chain"])), Route::Forward("chain".to_string()));
+        // a flag value that is itself a facade verb is still only the network
+        assert_eq!(route(&argv(&["-n", "version", "status"])), Route::Forward("status".to_string()));
         assert!(matches!(route(&argv(&["--network"])), Route::Forward(_)));
     }
 

@@ -42,9 +42,13 @@ candidates with source inventories, platform binaries and gate receipts.
 
 ```bash
 cargo install --git https://github.com/cyberia-to/cybernode cybernode   # the node (rung 7); the crates.io name is not published yet
-cargo install soft3          # the stack facade; forwards the node verbs for one release
+cargo install soft3          # the stack facade — crates.io still serves 0.10.0, which carries the node itself
 cargo install true-cyber     # product face (binary: cyber)
 ```
+
+soft3 0.11 is the facade over `cybernode` and cannot be published while `cybernode`
+is a path dependency (`projects/cybernode.md` § 7.6), so `cargo install soft3`
+installs 0.10.0 until then; the node above is the 0.11 node.
 
 ## run a node
 
