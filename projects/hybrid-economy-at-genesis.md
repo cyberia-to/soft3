@@ -21,7 +21,7 @@ It is a component of the launch: the owner will not launch on the constant.
 
 Translated from the owner's messages (no link exists). On an analysis of the staking incentive made from the chain's own formula: "something is definitely wrong — in my proofs there was another story. It seems you took the crippled implementation and ignored the good specification with the proofs of convergence at the marks of about 40 %. Raise it; one has to think, and not by a crooked formula taken out of laziness." On the long form, found in the history of cybics, and its baseline that settles at a security margin of 1.52: "yes, this is it. I need to be sure that there is a project for the correctness of inflation as a component of the launch of spacepussy — there is a crutch there now; why code such a thing when a competent specification exists. Make sure it is clean there. Return the long work into scope."
 
-Earlier, 2026-11-16, in soft3 `proposals/rewards-at-genesis.md`: "the mechanism must be dynamic in how much is staked"; "either the mechanism exists or it does not".
+Earlier, 2026-11-16, in soft3 `proposals/rewards-at-genesis.md` (branch `proposal/rewards-at-genesis`): "the mechanism must be dynamic in how much is staked"; "either the mechanism exists or it does not".
 
 ## the law
 
@@ -105,7 +105,7 @@ What it does to the incentive: with a budget of 1 % a year and capital at 5 %, t
 4. The fee leg: the root chain has fees per signal and no service fees; whether `β` has anything to act on at genesis.
 5. The clock: the law's epoch is a week and its warm-up a year; the chain's epoch is two hours.
 6. What counts as active stake once the record is the activation (soft3 `projects/activation.md`): a quiet stake on a link nobody contests carries no risk and would draw the floor.
-7. Standing stake counts in `S` and only stake added in the epoch is paid, until the annuity runs (soft3 `proposals/rewards-at-genesis.md` §1).
+7. Standing stake counts in `S` and only stake added in the epoch is paid, until the annuity runs (soft3 `proposals/rewards-at-genesis.md` §1, on branch `proposal/rewards-at-genesis`).
 8. The supply's invariant: with a floor that moves, supply is a function of the chain's history; conservation is restated and every node checks it.
 9. Whether the starting floor of 3 % is the launch value, and who may move a bound during the warm-up.
 
@@ -119,7 +119,7 @@ What it does to the incentive: with a budget of 1 % a year and capital at 5 %, t
 | H4 | the engine: the floor and the loops over fixed point, deterministic on two machines | tru | tests, digests, the cost per epoch | H1 |
 | H5 | the chain: emission by the law, the pool and the coinbase fed by it, conservation restated, conformance vectors | cybernode, soft3 | vectors blessed; adversary tests on the loops | H1, H4 |
 | H6 | the rehearsal: the alpha through a warm-up with stake entering and leaving, the staked share and the margin read from the chain | cybernode | a receipt in `audit/chain/` | H5 |
-| H7 | the pages: launch.md row 27, pussy's critical path, `proposals/rewards-at-genesis.md` §2 folded into this project | cyber, cyberia, soft3 | no page calls the floor's control a later rule set | H1 |
+| H7 | the pages: launch.md row 27, pussy's critical path, `proposals/rewards-at-genesis.md` §2 (branch `proposal/rewards-at-genesis`) folded into this project | cyber, cyberia, soft3 | no page calls the floor's control a later rule set | H1 |
 
 H1, H2 and H3 start now and wait for nothing.
 

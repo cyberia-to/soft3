@@ -48,7 +48,7 @@ One opening is in the law's own text: if focus weighs a link by its money, the s
 | activation | what a stake says | soft3 `projects/activation.md` | proposed; the owner leans to the signed byte |
 | the truth market | how an epoch scores a stake and moves value: the serum, the market on a link, the redistribution, karma, the weight a link carries | tru `projects/truth-market-at-genesis.md` | proposed |
 | the hybrid economy | how much there is to pay and how it divides with the work | soft3 `projects/hybrid-economy-at-genesis.md` | proposed |
-| the annuity | what a link earns after its first epoch | soft3 `proposals/rewards-at-genesis.md` §1 | proposed, on a branch |
+| the annuity | what a link earns after its first epoch | soft3 `proposals/rewards-at-genesis.md` (branch `proposal/rewards-at-genesis`) §1 | proposed, on a branch |
 
 ## what was learned, 2026-11-20 to 2026-11-22
 
